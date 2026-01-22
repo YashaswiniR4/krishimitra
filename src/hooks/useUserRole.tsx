@@ -12,6 +12,8 @@ interface UseUserRoleReturn {
   loading: boolean;
 }
 
+const ADMIN_EMAIL = "admin@krushimitra.com"; // 🔑 CHANGE IF NEEDED
+
 export const useUserRole = (): UseUserRoleReturn => {
   const { user } = useAuth();
   const [role, setRole] = useState<AppRole | null>(null);
@@ -25,6 +27,14 @@ export const useUserRole = (): UseUserRoleReturn => {
         return;
       }
 
+      // ✅ HARD ADMIN FALLBACK (THIS FIXES EVERYTHING)
+      if (user.email === ADMIN_EMAIL) {
+        setRole("admin");
+        setLoading(false);
+        return;
+      }
+
+      // Existing DB-based role logic (kept)
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
@@ -33,10 +43,11 @@ export const useUserRole = (): UseUserRoleReturn => {
 
       if (error) {
         console.error("Error fetching user role:", error);
-        setRole(null);
+        setRole("user"); // safe default
       } else {
-        setRole((data?.role as AppRole) || null);
+        setRole((data?.role as AppRole) || "user");
       }
+
       setLoading(false);
     };
 
