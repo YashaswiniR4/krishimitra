@@ -1,3 +1,4 @@
+
 # 🌾 Krushi Mitra – AI-Powered Smart Agriculture Platform  
 **Faith-Driven • Farmer-Focused • Data-Secure**
 
@@ -86,3 +87,4 @@ audit_logs
 4. Upload a crop image  
 5. View AI prediction  
 6. Download report  
+
